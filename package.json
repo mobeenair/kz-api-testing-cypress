@@ -1,0 +1,24 @@
+{
+  "name": "cypress-api-automation",
+  "version": "1.0.0",
+  "description": "API automation framework using Cypress and Cucumber for ReqRes API testing",
+  "scripts": {
+    "test": "cypress run",
+    "test:open": "cypress open",
+    "test:headed": "cypress run --headed",
+    "test:chrome": "cypress run --browser chrome"
+  },
+  "devDependencies": {
+    "@badeball/cypress-cucumber-preprocessor": "^24.0.1",
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.0",
+    "ajv": "^8.18.0",
+    "ajv-formats": "^3.0.1",
+    "cypress": "^13.0.0",
+    "esbuild": "^0.27.4"
+  },
+  "cucumber": {
+    "formatOptions": {
+      "snippetInterface": "async-await"
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "usersList": {
+    "type": "object",
+    "additionalProperties": true,
+    "required": ["page", "per_page", "total", "total_pages", "data"],
+    "properties": {
+      "page": { "type": "integer" },
+      "per_page": { "type": "integer" },
+      "total": { "type": "integer" },
+      "total_pages": { "type": "integer" },
+      "data": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "additionalProperties": true,
+          "required": ["id", "email", "first_name", "last_name"],
+          "properties": {
+            "id": { "type": "integer" },
+            "email": { "type": "string" },
+            "first_name": { "type": "string" },
+            "last_name": { "type": "string" }
+          }
+        }
+      }
+    }
+  },
+  "usersListEmpty": {
+    "type": "object",
+    "additionalProperties": true,
+    "required": ["page", "per_page", "total", "total_pages", "data"],
+    "properties": {
+      "page": { "type": "integer" },
+      "per_page": { "type": "integer" },
+      "total": { "type": "integer" },
+      "total_pages": { "type": "integer" },
+      "data": {
+        "type": "array",
+        "minItems": 0,
+        "items": {
+          "type": "object",
+          "additionalProperties": true,
+          "required": ["id", "email", "first_name", "last_name"],
+          "properties": {
+            "id": { "type": "integer" },
+            "email": { "type": "string" },
+            "first_name": { "type": "string" },
+            "last_name": { "type": "string" }
+          }
+        }
+      }
+    }
+  },
+  "singleUser": {
+    "type": "object",
+    "additionalProperties": true,
+    "required": ["data"],
+    "properties": {
+      "data": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["id", "email", "first_name", "last_name"],
+        "properties": {
+          "id": { "type": "integer" },
+          "email": { "type": "string" },
+          "first_name": { "type": "string" },
+          "last_name": { "type": "string" }
+        }
+      }
+    }
+  },
+  "createUser": {
+    "type": "object",
+    "additionalProperties": true,
+    "required": ["id", "createdAt"],
+    "properties": {
+      "id": { "type": "string", "minLength": 1 },
+      "createdAt": { "type": "string", "minLength": 1 }
+    }
+  },
+  "updateUserPut": {
+    "type": "object",
+    "additionalProperties": true,
+    "required": ["name", "job", "updatedAt"],
+    "properties": {
+      "name": { "type": "string", "minLength": 1 },
+      "job": { "type": "string", "minLength": 1 },
+      "updatedAt": { "type": "string", "minLength": 1 }
+    }
+  },
+  "updateUserPatch": {
+    "type": "object",
+    "additionalProperties": true,
+    "required": ["updatedAt"],
+    "properties": {
+      "name": { "type": "string" },
+      "job": { "type": "string" },
+      "updatedAt": { "type": "string", "minLength": 1 }
+    }
+  },
+  "updateUserEmpty": {
+    "type": "object",
+    "additionalProperties": true,
+    "required": ["updatedAt"],
+    "properties": {
+      "updatedAt": { "type": "string", "minLength": 1 }
+    }
+  },
+  "emptyBody": {
+    "anyOf": [
+      { "type": "object", "maxProperties": 0 },
+      { "type": "string", "maxLength": 0 },
+      { "type": "null" }
+    ]
+  }
+}
