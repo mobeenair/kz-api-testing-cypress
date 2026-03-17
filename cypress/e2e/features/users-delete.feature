@@ -1,3 +1,4 @@
+@regression
 Feature: Users API - Delete Operations
 
   Scenario: Delete user returns 204 and an empty body

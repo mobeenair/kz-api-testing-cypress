@@ -1,3 +1,4 @@
+@regression
 Feature: Users API - Update Operations
 
   Scenario: Update a user with PUT

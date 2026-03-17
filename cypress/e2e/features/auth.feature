@@ -1,5 +1,7 @@
+@regression
 Feature: Authentication API
 
+  @smoke
   Scenario: Successful login returns a token
     When I login with email "eve.holt@reqres.in" and password "cityslicka"
     Then the response status should be 200

@@ -1,5 +1,7 @@
+@regression
 Feature: Users API - Read Users
 
+  @smoke
   Scenario: List users (page 1)
     When I request GET "/users?page=1"
     Then the response status should be 200
