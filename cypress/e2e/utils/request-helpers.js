@@ -7,10 +7,8 @@
  * Build HTTP headers with optional API key
  */
 export function buildHeaders() {
-  const headers = { 'Content-Type': 'application/json' };
   const apiKey = Cypress.env('REQRES_API_KEY');
-  if (apiKey) headers['x-api-key'] = apiKey;
-  return headers;
+  return apiKey ? { 'x-api-key': apiKey } : {};
 }
 
 /**
@@ -87,10 +85,13 @@ export function assertPropertyType(path, type) {
  */
 export function assertEmptyBody() {
   cy.get('@response').its('body').should((body) => {
-    const isEmptyObject = body && typeof body === 'object' && !Array.isArray(body) && Object.keys(body).length === 0;
-    const isEmptyString = body === '';
-    const isNullish = body == null;
-    expect(isEmptyObject || isEmptyString || isNullish, `body was: ${JSON.stringify(body)}`).to.equal(true);
+    expect(body).to.satisfy(
+      (b) =>
+        b == null ||
+        b === '' ||
+        (typeof b === 'object' && !Array.isArray(b) && Object.keys(b).length === 0),
+      `body was: ${JSON.stringify(body)}`
+    );
   });
 }
 

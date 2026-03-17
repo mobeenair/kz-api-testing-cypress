@@ -4,6 +4,8 @@
   "description": "API automation framework using Cypress and Cucumber for ReqRes API testing",
   "scripts": {
     "test": "cypress run",
+    "test:smoke": "cypress run --env TAGS='@smoke'",
+    "test:regression": "cypress run --env TAGS='@regression'",
     "test:open": "cypress open",
     "test:headed": "cypress run --headed",
     "test:chrome": "cypress run --browser chrome"

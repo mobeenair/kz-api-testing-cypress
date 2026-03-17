@@ -12,8 +12,10 @@ function normalizeSchemaRef(schemaRef) {
   if (!filePart || !schemaKey) throw new Error(`Invalid schema ref: "${schemaRef}"`);
 
   let fixturePath = filePart;
-  if (!fixturePath.endsWith('.json')) fixturePath = `${fixturePath}.json`;
-  if (!fixturePath.includes('/')) fixturePath = `schemas/${fixturePath}`;
+  if (!fixturePath.endsWith('.json')) // Auto-append .json if not provided
+    fixturePath = `${fixturePath}.json`;
+  if (!fixturePath.includes('/')) // Auto-prefix with "schemas/" if no folder specified
+    fixturePath = `schemas/${fixturePath}`;
 
   return { fixturePath, schemaKey, label: `${fixturePath}#${schemaKey}` };
 }
@@ -24,7 +26,7 @@ function normalizeSchemaRef(schemaRef) {
 // - "users#usersList" (fixture: schemas/users.json, key: usersList)
 Cypress.Commands.add('validateResponseSchema', (schemaRef, options = {}) => {
   const { alias = 'response' } = options;
-  const { fixturePath, schemaKey, label } = normalizeSchemaRef(schemaRef);
+  const { fixturePath, schemaKey, label } = normalizeSchemaRef(schemaRef); // auth#loginError -> schemas/auth.json, loginError, "schemas/auth.json#loginError"
 
   return cy.get(`@${alias}`).its('body').then((body) => {
     return cy.fixture(fixturePath).then((doc) => {
