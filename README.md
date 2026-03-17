@@ -85,9 +85,3 @@ npm run test:regression
 # custom tag expression
 npx cypress run --env TAGS='@smoke and not @wip'
 ```
-
-If Cypress has trouble installing/starting in restricted environments, try a writable cache folder:
-
-```bash
-CYPRESS_CACHE_FOLDER=/tmp/cypress-cache npm test
-```
